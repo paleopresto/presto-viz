@@ -53,21 +53,23 @@ on:
 jobs:
   process-visualization:
     name: Process Presto Visualization
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180  # 3 hours total timeout
     outputs:
       artifact_name: presto-viz-output-${{ steps.setup.outputs.reconstruction_id }}
 
     steps:
       - name: Checkout presto-viz repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: DaveEdge1/presto-viz  # Update this to your public viz repository
+          repository: DaveEdge1/presto-viz
+          # Viz scripts as checked out by the Temp12k 2026-10-08b run (main on 2026-10-15).
+          ref: 548e3f395f26c87331331acab1d55f9a601065d8
           path: presto-viz
 
       - name: Download input artifact
         if: ${{ inputs.artifact_name != '' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: ${{ inputs.artifact_name }}
           path: ./input_data
@@ -123,9 +125,9 @@ jobs:
           echo "Web data directory: $WEB_DATA_DIR"
 
       - name: Set up Conda environment
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
-          auto-update-conda: true
+          auto-update-conda: false  # the 2026-10-15 run updated nothing in base
           python-version: '3.12'
           environment-file: presto-viz/presto_env.yml
           activate-environment: presto_env
@@ -134,7 +136,7 @@ jobs:
         shell: bash -el {0}
         run: |
           conda activate presto_env
-          pip install psutil
+          pip install psutil==5.9.8  # already in presto_env.yml; keeps this a no-op
 
       - name: Script 1 - Format data
         shell: bash -el {0}
@@ -240,7 +242,7 @@ jobs:
           ls -lh "$OUTPUT_DIR" || true
 
       - name: Upload logs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: presto-viz-logs-${{ env.RECONSTRUCTION_ID }}
@@ -249,7 +251,7 @@ jobs:
           retention-days: 30
 
       - name: Upload visualization outputs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:
           name: presto-viz-output-${{ env.RECONSTRUCTION_ID }}
