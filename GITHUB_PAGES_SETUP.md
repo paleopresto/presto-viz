@@ -68,7 +68,7 @@ jobs:
       - name: Checkout presto-viz tools
         uses: actions/checkout@v4
         with:
-          repository: DaveEdge1/presto-viz
+          repository: paleopresto/presto-viz
           path: presto-viz  # Clone into subdirectory
 
       # 3. Setup Python environment
@@ -124,7 +124,7 @@ jobs:
         if: success()
         run: |
           echo "✅ Visualization generated and deployed to GitHub Pages" >> $GITHUB_STEP_SUMMARY
-          echo "📊 View at: https://DaveEdge1.github.io/LMR2/" >> $GITHUB_STEP_SUMMARY
+          echo "📊 View at: https://paleopresto.github.io/presto-2k-DA/" >> $GITHUB_STEP_SUMMARY
 ```
 
 ## GitHub Pages Configuration in LMR2
@@ -137,7 +137,7 @@ After setting up the workflow, configure GitHub Pages in your **LMR2** repositor
    - **Folder**: `/docs`
 3. Click **Save**
 
-Your visualization will be available at: `https://DaveEdge1.github.io/LMR2/`
+Your visualization will be available at: `https://paleopresto.github.io/presto-2k-DA/`
 
 ## Alternative: Using a Separate gh-pages Branch
 
@@ -189,8 +189,8 @@ To test the cross-repository commit functionality locally:
 
 ```bash
 # Clone both repos
-git clone https://github.com/DaveEdge1/LMR2.git
-git clone https://github.com/DaveEdge1/presto-viz.git
+git clone https://github.com/paleopresto/presto-2k-DA.git
+git clone https://github.com/paleopresto/presto-viz.git
 
 cd presto-viz
 

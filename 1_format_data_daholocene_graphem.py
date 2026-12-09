@@ -175,7 +175,7 @@ if dataset_txt == 'lmr':
         },
         attrs={
             'dataset_name':      'CFR/LMR2 Reconstruction',
-            'dataset_source_url':'https://github.com/DaveEdge1/LMR2',
+            'dataset_source_url':'https://github.com/paleopresto/presto-2k-DA',
         },
     )
 
@@ -470,7 +470,7 @@ elif dataset_txt == 'temp12k':
         },
         attrs={
             'dataset_name':      'Temperature 12k Composite',
-            'dataset_source_url':'https://github.com/DaveEdge1/presto-Temp12k_Composites',
+            'dataset_source_url':'https://github.com/paleopresto/presto-12k-MultiMethod',
         },
     )
 

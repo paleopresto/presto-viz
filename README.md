@@ -34,7 +34,7 @@ jobs:
 
   visualize:
     needs: your-reconstruction
-    uses: DaveEdge1/presto-viz/.github/workflows/presto-viz-reusable.yml@main
+    uses: paleopresto/presto-viz/.github/workflows/presto-viz-reusable.yml@main
     with:
       reconstruction_id: ${{ github.run_number }}
       artifact_name: reconstruction-output
@@ -44,7 +44,7 @@ jobs:
 
 ```bash
 # Clone the repository
-git clone https://github.com/DaveEdge1/presto-viz.git
+git clone https://github.com/paleopresto/presto-viz.git
 cd presto-viz
 
 # Create conda environment
@@ -162,7 +162,7 @@ jobs:
   create-visualization:
     name: Generate Visualization
     needs: run-reconstruction
-    uses: DaveEdge1/presto-viz/.github/workflows/presto-viz-reusable.yml@main
+    uses: paleopresto/presto-viz/.github/workflows/presto-viz-reusable.yml@main
     with:
       reconstruction_id: Run_${{ github.run_number }}
       artifact_name: cfr-netcdf-output
@@ -251,7 +251,7 @@ If you use this software in your research, please cite:
   author = {Erb, Michael and {PaleoPresto Team}},
   title = {Presto Visualization: Automated Paleoclimate Reconstruction Visualization},
   year = {2024},
-  url = {https://github.com/DaveEdge1/presto-viz},
+  url = {https://github.com/paleopresto/presto-viz},
   note = {GitHub repository}
 }
 ```
@@ -259,7 +259,7 @@ If you use this software in your research, please cite:
 ## Related Projects
 
 - **[PaleoPresto](https://paleopresto.com)**: Paleoclimate reconstruction platform
-- **[LMR2](https://github.com/DaveEdge1/LMR2)**: Last Millennium Reanalysis version 2
+- **[LMR2](https://github.com/paleopresto/presto-2k-DA)**: Last Millennium Reanalysis version 2
 
 ## License
 
@@ -273,10 +273,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Contact
 
-- **Issues**: [GitHub Issues](https://github.com/DaveEdge1/presto-viz/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/DaveEdge1/presto-viz/discussions)
+- **Issues**: [GitHub Issues](https://github.com/paleopresto/presto-viz/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/paleopresto/presto-viz/discussions)
 - **PaleoPresto**: https://paleopresto.com
 
 ---
 
-**Note**: This repository contains only the visualization component. For the complete PaleoPresto reconstruction platform, see the main [prestoServer](https://github.com/DaveEdge1/prestoServer) repository (private).
+**Note**: This repository contains only the visualization component. For the complete PaleoPresto reconstruction platform, see the main [prestoServer](https://github.com/paleopresto/prestoServer) repository.
