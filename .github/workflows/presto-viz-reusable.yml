@@ -62,7 +62,7 @@ jobs:
       - name: Checkout presto-viz repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: DaveEdge1/presto-viz
+          repository: paleopresto/presto-viz  # canonical repo; DaveEdge1/presto-viz is a forwarding stub
           # Viz scripts as checked out by the Temp12k 2026-10-08b run (main on 2026-10-15).
           ref: 548e3f395f26c87331331acab1d55f9a601065d8
           path: presto-viz
