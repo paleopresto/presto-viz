@@ -62,7 +62,7 @@ jobs:
       - name: Checkout presto-viz repository
         uses: actions/checkout@v4
         with:
-          repository: DaveEdge1/presto-viz  # Update this to your public viz repository
+          repository: paleopresto/presto-viz  # canonical repo; DaveEdge1/presto-viz is a forwarding stub
           path: presto-viz
 
       - name: Download input artifact
