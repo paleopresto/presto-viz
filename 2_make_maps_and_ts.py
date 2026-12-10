@@ -725,7 +725,7 @@ for _i_m in range(n_methods):
                   '---',
                   'Original source URL: '+dataset_source_url,
                   'New reference period: '+ref_period,
-                  'Notes: Processed by PReSto (https://paleopresto.com/)',
+                  'Notes: Processed by Presto (https://paleopresto.com/)',
                   '---',
                   'Time: '+time_name_txt+' ('+time_unit_txt+')',
                   'Data: '+variable_name+' ('+csv_unit_txt+')',
